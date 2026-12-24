@@ -1,0 +1,28 @@
+const UPSTREAM = "https://rpi4-server.tail881a3d.ts.net";
+
+export async function onRequest(context) {
+  const { request } = context;
+  const url = new URL(request.url);
+  const target = UPSTREAM + url.pathname + url.search;
+
+  const reqHeaders = new Headers(request.headers);
+  reqHeaders.delete("host");
+  reqHeaders.set("X-Forwarded-Host", url.host);
+  reqHeaders.set("X-Forwarded-Proto", "https");
+
+  const resp = await fetch(target, {
+    method: request.method,
+    headers: reqHeaders,
+    redirect: "manual",
+  });
+  const resHeaders = new Headers(resp.headers);
+  const loc = resHeaders.get("Location");
+  if (loc && loc.startsWith(UPSTREAM)) {
+    resHeaders.set("Location", url.origin + loc.slice(UPSTREAM.length));
+  }
+  return new Response(resp.body, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: resHeaders,
+  });
+}

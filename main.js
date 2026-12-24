@@ -284,7 +284,7 @@ window.addEventListener("DOMContentLoaded", function initLang() {
   // Preview Lock Gate for #games & #funding (dynamic SHA-256 hash from MWS admin console, zero plaintext in client)
   // NOTE: Checks built-in hash first with ZERO network call; only queries MWS if password was changed later.
   const DEFAULT_PREVIEW_HASH = "07efbad1939344a3f4d9245cb366230643f937718aec7262d98fd8c7705832c5";
-  const PREVIEW_HASH_API = "https://rpi4-server.tail881a3d.ts.net/cloud/api/site-preview-hash";
+  const PREVIEW_HASH_API = "/cloud/api/site-preview-hash";
   const fetchLivePreviewHash = async () => {
     try {
       const r = await fetch(PREVIEW_HASH_API, { cache: "no-store" });

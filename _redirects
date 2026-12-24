@@ -1,6 +1,4 @@
-/admin https://rpi4-server.tail881a3d.ts.net/cloud/ 302
-/admin/ https://rpi4-server.tail881a3d.ts.net/cloud/ 302
-/mws https://rpi4-server.tail881a3d.ts.net/cloud/ 302
-/mws/ https://rpi4-server.tail881a3d.ts.net/cloud/ 302
-/cloud https://rpi4-server.tail881a3d.ts.net/cloud/ 302
-/cloud/ https://rpi4-server.tail881a3d.ts.net/cloud/ 302
+/admin /cloud/ 302
+/admin/ /cloud/ 302
+/mws /cloud/ 302
+/mws/ /cloud/ 302
