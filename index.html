@@ -34,7 +34,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;600;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=79" />
+  <link rel="stylesheet" href="./styles.css?v=82" />
 </head>
 
 <body>
@@ -52,6 +52,8 @@
       <a href="#v2a">V2A R&amp;D</a>
       <a href="#universe">Universe</a>
       <a href="#works">Works</a>
+      <a href="#games">Games</a>
+      <a href="#funding">Funding</a>
       <a href="#tech">Tech</a>
       <a href="#contact">Contact</a>
       <a href="https://www.youtube.com/@Mecha-Light" target="_blank" rel="noopener">YouTube</a>
@@ -206,6 +208,243 @@
 
       <!-- JSON으로 채워짐 -->
       <div class="work-grid" id="workGrid"></div><button class="btn archive-btn" id="archiveBtn" type="button" hidden></button>
+    </section>
+
+    <!-- ===== GAMES (Play Store Style WebGL Arcade) ===== -->
+    <section id="games" class="section games-store" aria-labelledby="gamesTitle">
+      <div class="section-head">
+        <div>
+          <span class="games-eyebrow">MECHA LIGHT / PLAYABLE WEBGL ARCADE</span>
+          <h2 class="h2" id="gamesTitle" data-i18n="gamesTitle">Game Store</h2>
+        </div>
+        <p class="p subtle" data-i18n="gamesHint">
+          설치 없이 브라우저에서 바로 플레이할 수 있는 MECHA LIGHT 오리지널 웹 게임입니다.
+        </p>
+      </div>
+
+      <div class="game-store-grid">
+        <!-- Game 01: KINETIX X-01 OVERDRIVE -->
+        <article class="game-card game-card-x01">
+          <div class="game-card-banner banner-x01" aria-hidden="true">
+            <div class="banner-grid"></div>
+            <div class="banner-overlay">
+              <span class="banner-code">ML-GAME // 01</span>
+              <span class="banner-live"><i></i> <span data-i18n="gameInstant">브라우저 즉시 실행</span></span>
+            </div>
+            <div class="banner-center">
+              <span class="banner-sub">WEBGL2 PROCEDURAL RACING</span>
+              <strong>X-01 OVERDRIVE</strong>
+              <span class="banner-stages">01 NEO HARBOR · 02 GLACIER PASS · 03 SOLAR CANYON</span>
+            </div>
+          </div>
+
+          <div class="game-card-body">
+            <div class="game-card-head">
+              <div class="game-app-icon icon-x01" aria-hidden="true">X-01</div>
+              <div class="game-card-titles">
+                <h3>KINETIX X-01 OVERDRIVE</h3>
+                <p class="game-studio">MECHA LIGHT ARCADE · WebGL2 Cyber Racing</p>
+              </div>
+            </div>
+
+            <p class="game-desc" data-i18n="game1Desc">
+              네오 하버, 글레이셔 패스, 솔라 캐니언 3개 서킷을 질주하는 실시간 WebGL2 사이버 레이싱. 에어로 모드 전환, 슬립스트림 뷰, 실시간 엔진 DSP 사운드를 지원합니다.
+            </p>
+
+            <div class="game-tags" aria-label="Game tags">
+              <span>WebGL2</span>
+              <span>Cyber Racing</span>
+              <span>3 Circuits</span>
+              <span>DSP Audio</span>
+            </div>
+
+            <div class="game-meta-bar">
+              <div><b data-i18n="gameFree">무료 · 무설치</b><small>PLAY</small></div>
+              <div><b>60 FPS</b><small>WEBGL2</small></div>
+              <div><b>PC / MOBILE</b><small>PLATFORM</small></div>
+            </div>
+
+            <a class="btn primary game-play-btn" href="https://rpi4-server.tail881a3d.ts.net/game/x01/?v=27" target="_blank" rel="noopener">
+              <span data-i18n="gamePlayBtn">▶ 지금 플레이</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Game 02: CONTRA CRAFT -->
+        <article class="game-card game-card-contra">
+          <div class="game-card-banner banner-contra" aria-hidden="true">
+            <div class="banner-scanlines"></div>
+            <div class="banner-overlay">
+              <span class="banner-code">ML-GAME // 02</span>
+              <span class="banner-live"><i></i> <span data-i18n="gameInstant">브라우저 즉시 실행</span></span>
+            </div>
+            <div class="banner-center">
+              <span class="banner-sub">CLEAN-ROOM RETRO ARCADE</span>
+              <strong>CONTRA CRAFT</strong>
+              <span class="banner-stages">01 JUNGLE · 02 BASE CORE · 03 WATERFALL</span>
+            </div>
+          </div>
+
+          <div class="game-card-body">
+            <div class="game-card-head">
+              <div class="game-app-icon icon-contra" aria-hidden="true">CC</div>
+              <div class="game-card-titles">
+                <h3>CONTRA CRAFT</h3>
+                <p class="game-studio">MECHA LIGHT ARCADE · 2D Retro Action</p>
+              </div>
+            </div>
+
+            <p class="game-desc" data-i18n="game2Desc">
+              정글(횡스크롤), 베이스 코어(Pseudo-3D), 폭포(종스크롤) 3개 스테이지를 공략하는 클래식 2D 아케이드 액션. CRT 스캔라인과 6슬롯 칩튠 오디오, AI QA 모드를 내장했습니다.
+            </p>
+
+            <div class="game-tags" aria-label="Game tags">
+              <span>2D Action</span>
+              <span>Retro CRT</span>
+              <span>3 Stages</span>
+              <span>Chiptune</span>
+            </div>
+
+            <div class="game-meta-bar">
+              <div><b data-i18n="gameFree">무료 · 무설치</b><small>PLAY</small></div>
+              <div><b>CRT + SFX</b><small>ARCADE</small></div>
+              <div><b>PC / MOBILE</b><small>PLATFORM</small></div>
+            </div>
+
+            <a class="btn primary game-play-btn" href="https://rpi4-server.tail881a3d.ts.net/game/contra/?v=19" target="_blank" rel="noopener">
+              <span data-i18n="gamePlayBtn">▶ 지금 플레이</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Game 03: 야시장 자리싸움 (WebRTC P2P Multiplayer) -->
+        <article class="game-card game-card-yasijang">
+          <div class="game-card-banner banner-yasijang" aria-hidden="true">
+            <div class="banner-scanlines"></div>
+            <div class="banner-overlay">
+              <span class="banner-code">ML-GAME // 03</span>
+              <span class="banner-live"><i></i> <span data-i18n="gameP2pLive">WebRTC P2P 실시간 4v4</span></span>
+            </div>
+            <div class="banner-center">
+              <span class="banner-sub">PIXEL TOP-DOWN HERO SHOOTER</span>
+              <strong>야시장 자리싸움</strong>
+              <span class="banner-stages">8 HEROES · REAL-TIME P2P · AUTO BOT FILL</span>
+            </div>
+          </div>
+
+          <div class="game-card-body">
+            <div class="game-card-head">
+              <div class="game-app-icon icon-yasijang" aria-hidden="true">야시장</div>
+              <div class="game-card-titles">
+                <h3>야시장 자리싸움 (P2P Multiplayer)</h3>
+                <p class="game-studio">MECHA LIGHT ARCADE · 4v4 Team Shooter</p>
+              </div>
+            </div>
+
+            <p class="game-desc" data-i18n="game3Desc">
+              호떡·붕어빵·떡볶이 장사꾼 8명이 펼치는 4대4 탑다운 팀 슈팅 게임. WebRTC P2P 홀 펀칭으로 초저지연 멀티플레이어를 지원하며, 빈 자리는 AI 봇이 자동으로 채워줍니다.
+            </p>
+
+            <div class="game-tags" aria-label="Game tags">
+              <span>WebRTC P2P</span>
+              <span>4v4 Shooter</span>
+              <span>Pixel Art</span>
+              <span>PC / Mobile</span>
+            </div>
+
+            <div class="game-meta-bar">
+              <div><b data-i18n="gameFree">무료 · 무설치</b><small>PLAY</small></div>
+              <div><b>⚡ P2P</b><small>LOW LATENCY</small></div>
+              <div><b>2~8 PLAYERS</b><small>MULTIPLAYER</small></div>
+            </div>
+
+            <a class="btn primary game-play-btn" href="https://rpi4-server.tail881a3d.ts.net/u/leekyungmin/" target="_blank" rel="noopener">
+              <span data-i18n="gamePlayBtn">▶ 지금 플레이</span> ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CROWDFUNDING & SUPPORTER HUB ===== -->
+    <section id="funding" class="section funding-section">
+      <!-- Development Preview Lock Gate -->
+      <div id="fundingGate" class="funding-gate">
+        <div class="trust-badge">🔒 UNDER DEVELOPMENT · PREVIEW LOCKED</div>
+        <h2 class="h2" style="margin:12px 0 8px" data-i18n="fundLockTitle">크라우드펀딩 허브 (개발 중)</h2>
+        <p class="p" style="max-width:520px;margin:0 auto 18px" data-i18n="fundLockDesc">
+          스팀 출시 전 크라우드펀딩 페이지를 준비 중입니다. 관계자 전용 암호를 입력하면 미리보기 화면을 열 수 있습니다.
+        </p>
+        <form id="fundingGateForm" class="funding-gate-form">
+          <input id="fundingPassInput" type="password" autocomplete="off" placeholder="프리뷰 암호 입력" required />
+          <button type="submit" class="btn primary" data-i18n="fundUnlockBtn">잠금 해제</button>
+        </form>
+        <div id="fundingGateErr" class="funding-gate-err"></div>
+      </div>
+
+      <div id="fundingContent" hidden>
+      <div class="section-head">
+        <div>
+          <h2 class="h2" data-i18n="fundTitle">Pre-Steam Crowdfunding Hub</h2>
+          <p class="p" data-i18n="fundLead">
+            스팀(Steam) 정식 출시 전, MECHA LIGHT 인디 게임 프로젝트의 개발을 함께 응원해 주세요.
+            설치 없는 무료 웹 데모를 먼저 직접 플레이해 보신 뒤, 신뢰할 수 있는 공식 외부 플랫폼을 통해 안전하게 후원하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="funding-trust-bar">
+        <span class="trust-badge">🛡 SAFE EXTERNAL ESCROW</span>
+        <span data-i18n="fundTrust">결제·환불 보증·개인정보 보호는 검증된 공식 플랫폼(텀블벅·킥스타터·itch.io·Patreon)에 100% 위임하며, 본 사이트는 카드 정보를 직접 저장하지 않습니다.</span>
+      </div>
+
+      <div class="funding-grid">
+        <!-- Domestic: Tumblbug -->
+        <article class="fund-card fund-kr">
+          <div class="fund-head">
+            <span class="fund-tag">KOREA · 국내 펀딩</span>
+            <h3>텀블벅 (Tumblbug)</h3>
+          </div>
+          <p data-i18n="fundKrDesc">국내 후원자를 위한 스팀 키·엔딩 크레딧 등재·사운드트랙 리워드 펀딩을 준비 중입니다. 공개 예정 알림을 받아보세요.</p>
+          <ul class="fund-perks">
+            <li data-i18n="perkKey">Steam 정식 출시 디지털 키 제공</li>
+            <li data-i18n="perkCredit">게임 엔딩 크레딧 서포터 이름 등재</li>
+            <li data-i18n="perkOst">MECHA LIGHT 오리지널 OST 디지털팩</li>
+          </ul>
+          <a class="btn primary fund-btn" href="#contact" data-i18n="fundNotifyBtn">🔔 펀딩 오픈 알림 신청</a>
+        </article>
+
+        <!-- Global: Kickstarter / itch.io -->
+        <article class="fund-card fund-global">
+          <div class="fund-head">
+            <span class="fund-tag">GLOBAL · 해외 펀딩 &amp; 프로토타입</span>
+            <h3>Kickstarter · itch.io</h3>
+          </div>
+          <p data-i18n="fundGlobalDesc">글로벌 플레이어를 위한 프로토타입 체험 및 'Pay What You Want' 후원 창구와 킥스타터 본 캠페인을 연결합니다.</p>
+          <ul class="fund-perks">
+            <li data-i18n="perkDemo">브라우저 무설치 웹 데모 상시 체험</li>
+            <li data-i18n="perkBeta">얼리 액세스 &amp; 비공개 테스트 빌드</li>
+            <li data-i18n="perkGlobal">글로벌 카드·PayPal 안전 결제</li>
+          </ul>
+          <a class="btn ghost fund-btn" href="#games" data-i18n="fundTryDemoBtn">▶ 무료 웹 데모 먼저 플레이</a>
+        </article>
+
+        <!-- Ongoing Support: Patreon / Buy Me a Coffee -->
+        <article class="fund-card fund-support">
+          <div class="fund-head">
+            <span class="fund-tag">ONGOING · 개발 일지 &amp; 상시 후원</span>
+            <h3>Patreon · Buy Me a Coffee</h3>
+          </div>
+          <p data-i18n="fundSubDesc">일회성 펀딩 외에도 V2A AI 오디오 R&amp;D 및 인디 게임 개발 과정을 응원하는 상시 서포터 멤버십 창구입니다.</p>
+          <ul class="fund-perks">
+            <li data-i18n="perkDevlog">월간 개발 일지 &amp; 미공개 시네마틱</li>
+            <li data-i18n="perkVote">신규 캐릭터·트랙 아이디어 투표권</li>
+            <li data-i18n="perkCancel">언제든 자유롭게 해지 가능</li>
+          </ul>
+          <a class="btn ghost fund-btn" href="https://www.youtube.com/@Mecha-Light" target="_blank" rel="noopener" data-i18n="fundYtBtn">▶ YouTube 개발 영상 보기 ↗</a>
+        </article>
+      </div>
+      </div>
     </section>
 
     <!-- ===== V2A R&D ===== -->

@@ -88,6 +88,36 @@ const dict = {
     u3t: "Safe Infinite Resonance", u3d: "안정성(rollback/제어)을 포함한 확장 철학(vΩ)을 적용합니다.",
     worksTitle: "Selected works",
     worksHint: "조회수가 높은 작품부터 만나보세요.",
+    gamesTitle: "Game Store",
+    gamesHint: "설치 없이 브라우저에서 바로 플레이할 수 있는 MECHA LIGHT 오리지널 웹 게임입니다.",
+    gameInstant: "브라우저 즉시 실행",
+    gameFree: "무료 · 무설치",
+    gamePlayBtn: "▶ 지금 플레이",
+    game1Desc: "네오 하버, 글레이셔 패스, 솔라 캐니언 3개 서킷을 질주하는 실시간 WebGL2 사이버 레이싱. 에어로 모드 전환, 슬립스트림 뷰, 실시간 엔진 DSP 사운드를 지원합니다.",
+    game2Desc: "정글(횡스크롤), 베이스 코어(Pseudo-3D), 폭포(종스크롤) 3개 스테이지를 공략하는 클래식 2D 아케이드 액션. CRT 스캔라인과 6슬롯 칩튠 오디오, AI QA 모드를 내장했습니다.",
+    gameP2pLive: "WebRTC P2P 실시간 4v4",
+    game3Desc: "호떡·붕어빵·떡볶이 장사꾼 8명이 펼치는 4대4 탑다운 팀 슈팅 게임. WebRTC P2P 홀 펀칭으로 초저지연 멀티플레이어를 지원하며, 빈 자리는 AI 봇이 자동으로 채워줍니다.",
+    fundTitle: "Pre-Steam Crowdfunding Hub",
+    fundLead: "스팀(Steam) 정식 출시 전, MECHA LIGHT 인디 게임 프로젝트의 개발을 함께 응원해 주세요. 설치 없는 무료 웹 데모를 먼저 직접 플레이해 보신 뒤, 신뢰할 수 있는 공식 외부 플랫폼을 통해 안전하게 후원하실 수 있습니다.",
+    fundTrust: "결제·환불 보증·개인정보 보호는 검증된 공식 플랫폼(텀블벅·킥스타터·itch.io·Patreon)에 100% 위임하며, 본 사이트는 카드 정보를 직접 저장하지 않습니다.",
+    fundKrDesc: "국내 후원자를 위한 스팀 키·엔딩 크레딧 등재·사운드트랙 리워드 펀딩을 준비 중입니다. 공개 예정 알림을 받아보세요.",
+    fundGlobalDesc: "글로벌 플레이어를 위한 프로토타입 체험 및 'Pay What You Want' 후원 창구와 킥스타터 본 캠페인을 연결합니다.",
+    fundSubDesc: "일회성 펀딩 외에도 V2A AI 오디오 R&D 및 인디 게임 개발 과정을 응원하는 상시 서포터 멤버십 창구입니다.",
+    perkKey: "Steam 정식 출시 디지털 키 제공",
+    perkCredit: "게임 엔딩 크레딧 서포터 이름 등재",
+    perkOst: "MECHA LIGHT 오리지널 OST 디지털팩",
+    perkDemo: "브라우저 무설치 웹 데모 상시 체험",
+    perkBeta: "얼리 액세스 & 비공개 테스트 빌드",
+    perkGlobal: "글로벌 카드·PayPal 안전 결제",
+    perkDevlog: "월간 개발 일지 & 미공개 시네마틱",
+    perkVote: "신규 캐릭터·트랙 아이디어 투표권",
+    perkCancel: "언제든 자유롭게 해지 가능",
+    fundNotifyBtn: "🔔 펀딩 오픈 알림 신청",
+    fundTryDemoBtn: "▶ 무료 웹 데모 먼저 플레이",
+    fundYtBtn: "▶ YouTube 개발 영상 보기 ↗",
+    fundLockTitle: "크라우드펀딩 허브 (개발 중)",
+    fundLockDesc: "스팀 출시 전 크라우드펀딩 페이지를 준비 중입니다. 관계자 전용 암호를 입력하면 미리보기 화면을 열 수 있습니다.",
+    fundUnlockBtn: "잠금 해제",
     techTitle: "Tech Stack",
     t1t: "Real-time",
     t2t: "Audio",
@@ -166,6 +196,36 @@ const dict = {
     u3t: "Safe Infinite Resonance", u3d: "We apply an expansion philosophy (vΩ) with stability and rollback control.",
     worksTitle: "Selected works",
     worksHint: "Explore the most-viewed works first.",
+    gamesTitle: "Game Store",
+    gamesHint: "Original MECHA LIGHT browser games—playable instantly with zero install.",
+    gameInstant: "INSTANT PLAY",
+    gameFree: "FREE · NO INSTALL",
+    gamePlayBtn: "▶ PLAY NOW",
+    game1Desc: "Real-time WebGL2 cyber racing across Neo Harbor, Glacier Pass, and Solar Canyon. Features aero mode switching, slipstream view, and live engine DSP audio.",
+    game2Desc: "Classic 2D arcade action spanning Jungle, Base Core (Pseudo-3D), and Waterfall stages with CRT scanlines, 6-slot chiptune audio, and built-in AI QA mode.",
+    gameP2pLive: "WebRTC P2P 4v4 Live",
+    game3Desc: "4v4 pixel top-down hero shooter featuring 8 Korean night-market street-food fighters. Powered by low-latency WebRTC P2P hole punching with automatic AI bot fill.",
+    fundTitle: "Pre-Steam Crowdfunding Hub",
+    fundLead: "Support MECHA LIGHT indie game projects before Steam launch. Play our zero-install browser demos first, then back us safely through trusted external platforms.",
+    fundTrust: "All payments, escrow, and refund guarantees are handled 100% by trusted external platforms (Tumblbug, Kickstarter, itch.io, Patreon). This site never stores payment card data.",
+    fundKrDesc: "Preparing Korean crowdfunding rewards including Steam digital keys, ending credits, and original soundtrack packs.",
+    fundGlobalDesc: "Connecting global players to playable prototypes, itch.io Pay-What-You-Want support, and our upcoming Kickstarter campaign.",
+    fundSubDesc: "Ongoing supporter membership backing our V2A AI audio R&D and indie game development journey.",
+    perkKey: "Steam Launch Digital Game Key",
+    perkCredit: "Supporter Name in Game Credits",
+    perkOst: "MECHA LIGHT Original OST Digital Pack",
+    perkDemo: "Instant Zero-Install Browser Web Demos",
+    perkBeta: "Early Access & Private Test Builds",
+    perkGlobal: "Secure Global Card & PayPal Checkout",
+    perkDevlog: "Monthly Devlogs & Unreleased Cinematics",
+    perkVote: "Community Voting on New Heroes & Tracks",
+    perkCancel: "Cancel Anytime with Full Flexibility",
+    fundNotifyBtn: "🔔 Get Launch Notification",
+    fundTryDemoBtn: "▶ Play Free Web Demos First",
+    fundYtBtn: "▶ Watch Dev Videos on YouTube ↗",
+    fundLockTitle: "Crowdfunding Hub (Under Development)",
+    fundLockDesc: "Our Pre-Steam crowdfunding page is currently in development. Enter the preview password to unlock.",
+    fundUnlockBtn: "Unlock",
     techTitle: "Tech Stack",
     t1t: "Real-time",
     t2t: "Audio",
@@ -216,6 +276,41 @@ window.addEventListener("DOMContentLoaded", function initLang() {
     });
   }
   applyLang();
+
+  // Crowdfunding Preview Lock Gate (SHA-256 hash verification, zero plaintext password in client)
+  const FUNDING_HASH = "ce7e504e64e433c5af472869eb5b9b6919d321107111de54b3abbac22012dc38";
+  const fGate = $("#fundingGate");
+  const fContent = $("#fundingContent");
+  const fForm = $("#fundingGateForm");
+  const fInput = $("#fundingPassInput");
+  const fErr = $("#fundingGateErr");
+  const unlockFunding = () => {
+    if (fGate) fGate.hidden = true;
+    if (fContent) fContent.hidden = false;
+  };
+  if (sessionStorage.getItem("ml_funding_unlocked") === FUNDING_HASH) {
+    unlockFunding();
+  }
+  if (fForm) {
+    fForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (fErr) fErr.textContent = "";
+      const raw = (fInput?.value || "").trim();
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        if (hex === FUNDING_HASH) {
+          sessionStorage.setItem("ml_funding_unlocked", FUNDING_HASH);
+          if (fInput) fInput.value = "";
+          unlockFunding();
+        } else if (fErr) {
+          fErr.textContent = lang === "ko" ? "암호가 올바르지 않습니다." : "Incorrect preview password.";
+        }
+      } catch {
+        if (fErr) fErr.textContent = "HTTPS 환경에서 암호 확인이 가능합니다.";
+      }
+    });
+  }
 });
 
 // Contact: copy + mailto open (정적사이트에서 “직접 발송”은 불가)
