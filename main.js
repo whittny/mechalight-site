@@ -115,6 +115,8 @@ const dict = {
     fundNotifyBtn: "🔔 펀딩 오픈 알림 신청",
     fundTryDemoBtn: "▶ 무료 웹 데모 먼저 플레이",
     fundYtBtn: "▶ YouTube 개발 영상 보기 ↗",
+    gamesLockTitle: "GAME STORE (개발 중)",
+    gamesLockDesc: "MECHA LIGHT 웹 게임 아케이드를 준비 중입니다. 관계자 전용 암호를 입력하면 게임 스토어와 펀딩 허브를 열 수 있습니다.",
     fundLockTitle: "크라우드펀딩 허브 (개발 중)",
     fundLockDesc: "스팀 출시 전 크라우드펀딩 페이지를 준비 중입니다. 관계자 전용 암호를 입력하면 미리보기 화면을 열 수 있습니다.",
     fundUnlockBtn: "잠금 해제",
@@ -223,6 +225,8 @@ const dict = {
     fundNotifyBtn: "🔔 Get Launch Notification",
     fundTryDemoBtn: "▶ Play Free Web Demos First",
     fundYtBtn: "▶ Watch Dev Videos on YouTube ↗",
+    gamesLockTitle: "GAME STORE (Under Development)",
+    gamesLockDesc: "Our MECHA LIGHT web game arcade is currently in development. Enter the preview password to unlock the Game Store and Crowdfunding Hub.",
     fundLockTitle: "Crowdfunding Hub (Under Development)",
     fundLockDesc: "Our Pre-Steam crowdfunding page is currently in development. Enter the preview password to unlock.",
     fundUnlockBtn: "Unlock",
@@ -277,40 +281,41 @@ window.addEventListener("DOMContentLoaded", function initLang() {
   }
   applyLang();
 
-  // Crowdfunding Preview Lock Gate (SHA-256 hash verification, zero plaintext password in client)
+  // Preview Lock Gate for #games & #funding (SHA-256 hash verification, zero plaintext password in client)
   const FUNDING_HASH = "ce7e504e64e433c5af472869eb5b9b6919d321107111de54b3abbac22012dc38";
-  const fGate = $("#fundingGate");
-  const fContent = $("#fundingContent");
-  const fForm = $("#fundingGateForm");
-  const fInput = $("#fundingPassInput");
-  const fErr = $("#fundingGateErr");
-  const unlockFunding = () => {
+  const unlockPreviewSections = () => {
+    const gGate = $("#gamesGate"), gContent = $("#gamesContent");
+    const fGate = $("#fundingGate"), fContent = $("#fundingContent");
+    if (gGate) gGate.hidden = true;
+    if (gContent) gContent.hidden = false;
     if (fGate) fGate.hidden = true;
     if (fContent) fContent.hidden = false;
   };
   if (sessionStorage.getItem("ml_funding_unlocked") === FUNDING_HASH) {
-    unlockFunding();
+    unlockPreviewSections();
   }
-  if (fForm) {
-    fForm.addEventListener("submit", async (e) => {
+  document.querySelectorAll("[data-preview-gate-form]").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (fErr) fErr.textContent = "";
-      const raw = (fInput?.value || "").trim();
+      const input = form.querySelector("input[type='password']");
+      const errEl = form.parentElement?.querySelector("[data-preview-gate-err]");
+      if (errEl) errEl.textContent = "";
+      const raw = (input?.value || "").trim();
       try {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
         const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
         if (hex === FUNDING_HASH) {
           sessionStorage.setItem("ml_funding_unlocked", FUNDING_HASH);
-          if (fInput) fInput.value = "";
-          unlockFunding();
-        } else if (fErr) {
-          fErr.textContent = lang === "ko" ? "암호가 올바르지 않습니다." : "Incorrect preview password.";
+          if (input) input.value = "";
+          unlockPreviewSections();
+        } else if (errEl) {
+          errEl.textContent = lang === "ko" ? "암호가 올바르지 않습니다." : "Incorrect preview password.";
         }
       } catch {
-        if (fErr) fErr.textContent = "HTTPS 환경에서 암호 확인이 가능합니다.";
+        if (errEl) errEl.textContent = "HTTPS 환경에서 암호 확인이 가능합니다.";
       }
     });
-  }
+  });
 });
 
 // Contact: copy + mailto open (정적사이트에서 “직접 발송”은 불가)

@@ -212,6 +212,21 @@
 
     <!-- ===== GAMES (Play Store Style WebGL Arcade) ===== -->
     <section id="games" class="section games-store" aria-labelledby="gamesTitle">
+      <!-- Development Preview Lock Gate -->
+      <div id="gamesGate" class="funding-gate">
+        <div class="trust-badge">🔒 UNDER DEVELOPMENT · PREVIEW LOCKED</div>
+        <h2 class="h2" style="margin:12px 0 8px" data-i18n="gamesLockTitle">GAME STORE (개발 중)</h2>
+        <p class="p" style="max-width:520px;margin:0 auto 18px" data-i18n="gamesLockDesc">
+          MECHA LIGHT 웹 게임 아케이드를 준비 중입니다. 관계자 전용 암호를 입력하면 게임 스토어와 펀딩 허브를 열 수 있습니다.
+        </p>
+        <form class="funding-gate-form" data-preview-gate-form>
+          <input type="password" autocomplete="off" placeholder="프리뷰 암호 입력" required />
+          <button type="submit" class="btn primary" data-i18n="fundUnlockBtn">잠금 해제</button>
+        </form>
+        <div class="funding-gate-err" data-preview-gate-err></div>
+      </div>
+
+      <div id="gamesContent" hidden>
       <div class="section-head">
         <div>
           <span class="games-eyebrow">MECHA LIGHT / PLAYABLE WEBGL ARCADE</span>
@@ -364,6 +379,7 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
     <!-- ===== CROWDFUNDING & SUPPORTER HUB ===== -->
@@ -375,11 +391,11 @@
         <p class="p" style="max-width:520px;margin:0 auto 18px" data-i18n="fundLockDesc">
           스팀 출시 전 크라우드펀딩 페이지를 준비 중입니다. 관계자 전용 암호를 입력하면 미리보기 화면을 열 수 있습니다.
         </p>
-        <form id="fundingGateForm" class="funding-gate-form">
+        <form id="fundingGateForm" class="funding-gate-form" data-preview-gate-form>
           <input id="fundingPassInput" type="password" autocomplete="off" placeholder="프리뷰 암호 입력" required />
           <button type="submit" class="btn primary" data-i18n="fundUnlockBtn">잠금 해제</button>
         </form>
-        <div id="fundingGateErr" class="funding-gate-err"></div>
+        <div id="fundingGateErr" class="funding-gate-err" data-preview-gate-err></div>
       </div>
 
       <div id="fundingContent" hidden>
