@@ -282,19 +282,18 @@ window.addEventListener("DOMContentLoaded", function initLang() {
   applyLang();
 
   // Preview Lock Gate for #games & #funding (dynamic SHA-256 hash from MWS admin console, zero plaintext in client)
-  // NOTE: Never fetch on page load (avoids Chrome Local Network Access prompt on Tailscale-connected devices).
-  const DEFAULT_PREVIEW_HASH = "ce7e504e64e433c5af472869eb5b9b6919d321107111de54b3abbac22012dc38";
+  // NOTE: Checks built-in hash first with ZERO network call; only queries MWS if password was changed later.
+  const DEFAULT_PREVIEW_HASH = "07efbad1939344a3f4d9245cb366230643f937718aec7262d98fd8c7705832c5";
   const PREVIEW_HASH_API = "https://rpi4-server.tail881a3d.ts.net/cloud/api/site-preview-hash";
-  let activePreviewHash = DEFAULT_PREVIEW_HASH;
   const fetchLivePreviewHash = async () => {
     try {
       const r = await fetch(PREVIEW_HASH_API, { cache: "no-store" });
       if (r.ok) {
         const d = await r.json();
-        if (d && typeof d.hash === "string" && d.hash.length === 64) activePreviewHash = d.hash;
+        if (d && typeof d.hash === "string" && d.hash.length === 64) return d.hash;
       }
     } catch {}
-    return activePreviewHash;
+    return null;
   };
   const unlockPreviewSections = () => {
     const gGate = $("#gamesGate"), gContent = $("#gamesContent");
@@ -315,10 +314,14 @@ window.addEventListener("DOMContentLoaded", function initLang() {
       if (errEl) errEl.textContent = "";
       const raw = (input?.value || "").trim();
       try {
-        const expectedHash = await fetchLivePreviewHash();
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
         const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-        if (hex === expectedHash) {
+        let matched = (hex === DEFAULT_PREVIEW_HASH);
+        if (!matched) {
+          const liveHash = await fetchLivePreviewHash();
+          if (liveHash && hex === liveHash) matched = true;
+        }
+        if (matched) {
           sessionStorage.setItem("ml_funding_unlocked", "1");
           if (input) input.value = "";
           unlockPreviewSections();
