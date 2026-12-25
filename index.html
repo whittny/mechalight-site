@@ -34,7 +34,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;600;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=82" />
+  <link rel="stylesheet" href="./styles.css?v=83" />
 </head>
 
 <body>
@@ -49,6 +49,7 @@
     </a>
 
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu ＋</button><nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#mws">MWS Cloud</a>
       <a href="#v2a">V2A R&amp;D</a>
       <a href="#universe">Universe</a>
       <a href="#works">Works</a>
@@ -57,7 +58,7 @@
       <a href="#tech">Tech</a>
       <a href="#contact">Contact</a>
       <a href="https://www.youtube.com/@Mecha-Light" target="_blank" rel="noopener">YouTube</a>
-      <a href="/cloud/" target="_blank" rel="noopener">MWS</a>
+      <a class="nav-mws-pill" href="/cloud/" target="_blank" rel="noopener"><i></i>MWS 콘솔 ↗</a>
       <button id="motionToggle" class="btn ghost" type="button" aria-pressed="false" aria-label="Pause visual motion">MOTION / ON</button>
       <button id="langBtn" class="btn ghost" type="button" aria-label="Toggle language">KO/EN</button>
     </nav>
@@ -69,7 +70,61 @@
     <a class="dock-back" href="#top" aria-label="Back to top">↑</a>
   </div>
   <main id="top" class="main">
-    <section class="hero" aria-labelledby="heroTitle"><div class="hero-topline"><span><i></i> MECHANICAL PRECISION / HUMAN RESONANCE</span><span>SEOUL · SOUND / VISION / AI</span></div><div class="hero-cockpit"><div class="hero-copy"><p class="kicker" data-i18n="kicker">AI와 감각이 공명하는 사이버펑크 유니버스</p><h1 id="heroTitle"><span class="neo-word" data-word="MECHA">MECHA</span><br><em class="neo-word neo-word-light" data-word="LIGHT">LIGHT</em></h1><p class="lead" data-i18n="lead">메카닉의 정밀함, 사이버펑크의 에너지. 음악 · 메타휴먼 · 시네마틱 · AI를 하나의 공명 시스템으로 연결합니다.</p><div class="hero-bottom"><a class="btn primary" href="#works"><span data-i18n="ctaWorks">작업 보기</span> ↗</a><a class="btn" href="#v2a">EXPLORE V2A →</a></div><div class="system-readout"><span>01 / RHYTHM ENGINE</span><span>02 / NEURAL CINEMA</span><span>03 / AI SYNTHESIS</span></div></div><div class="reactor neon-reactor three-reactor" tabindex="0" aria-label="Interactive multilayer counter-rotating sci-fi HUD"><div class="reactor-label"><span>MECHA LIGHT / RESONANCE CORE</span><span class="online" id="coreStatus">● ONLINE</span></div><div class="hud-scene" aria-hidden="true"><div class="hud-aura"></div><div class="hud-plane"></div><div class="hud-callout hud-callout-top"><span>COUNTER-ROTATING ARRAY</span><b>05 / INDEPENDENT LAYERS</b></div><div class="hud-callout hud-callout-bottom"><span>NEON RESONANCE / ML-01</span><b>RED EMISSION × ICE BLUE</b></div><span class="hud-side-label">SPATIAL DEPTH / ACTIVE</span></div><div class="reactor-footer"><span>REAL-TIME CREATION SYSTEM</span><button class="overdrive-btn" id="overdriveBtn" type="button" aria-pressed="false">OVERDRIVE ↗</button></div></div></div></section>
+    <section class="hero" aria-labelledby="heroTitle"><div class="hero-topline"><span><i></i> MECHANICAL PRECISION / HUMAN RESONANCE</span><span>SEOUL · SOUND / VISION / AI</span></div><div class="hero-cockpit"><div class="hero-copy"><p class="kicker" data-i18n="kicker">AI와 감각이 공명하는 사이버펑크 유니버스</p><h1 id="heroTitle"><span class="neo-word" data-word="MECHA">MECHA</span><br><em class="neo-word neo-word-light" data-word="LIGHT">LIGHT</em></h1><p class="lead" data-i18n="lead">메카닉의 정밀함, 사이버펑크의 에너지. 음악 · 메타휴먼 · 시네마틱 · AI를 하나의 공명 시스템으로 연결합니다.</p><div class="hero-bottom"><a class="btn primary" href="/cloud/" target="_blank" rel="noopener">MWS CLOUD CONSOLE ↗</a><a class="btn" href="#works"><span data-i18n="ctaWorks">작업 보기</span> ↗</a><a class="btn" href="#v2a">EXPLORE V2A →</a></div><div class="system-readout"><span>01 / MWS PRIVATE CLOUD</span><span>02 / V2A AUDIO AI</span><span>03 / REAL-TIME WEBGL</span></div></div><div class="reactor neon-reactor three-reactor" tabindex="0" aria-label="Interactive multilayer counter-rotating sci-fi HUD"><div class="reactor-label"><span>MECHA LIGHT / RESONANCE CORE</span><span class="online" id="coreStatus">● ONLINE</span></div><div class="hud-scene" aria-hidden="true"><div class="hud-aura"></div><div class="hud-plane"></div><div class="hud-callout hud-callout-top"><span>COUNTER-ROTATING ARRAY</span><b>05 / INDEPENDENT LAYERS</b></div><div class="hud-callout hud-callout-bottom"><span>NEON RESONANCE / ML-01</span><b>RED EMISSION × ICE BLUE</b></div><span class="hud-side-label">SPATIAL DEPTH / ACTIVE</span></div><div class="reactor-footer"><span>REAL-TIME CREATION SYSTEM</span><button class="overdrive-btn" id="overdriveBtn" type="button" aria-pressed="false">OVERDRIVE ↗</button></div></div></div></section>
+
+    <!-- ===== MWS: MECHALIGHT WEB SERVICES (AWS-GRADE PRIVATE CLOUD) ===== -->
+    <section id="mws" class="section mws-showcase" aria-labelledby="mwsTitle">
+      <div class="mws-shell">
+        <div class="mws-top-bar">
+          <span class="mws-eyebrow">MECHA LIGHT / ENTERPRISE CLOUD INFRASTRUCTURE</span>
+          <span class="mws-status-pill"><i></i> KR-SEOUL · ALL SYSTEMS OPERATIONAL</span>
+        </div>
+
+        <div class="mws-head-grid">
+          <div>
+            <h2 class="h2 mws-title" id="mwsTitle">MWS — MECHALIGHT WEB SERVICES</h2>
+            <p class="p mws-lead">
+              AWS급 멀티 테넌트 격리 아키텍처를 자체 실리콘 클러스터 위에 구현한 프라이빗 클라우드 플랫폼.
+              Google 1클릭 가입으로 원하는 전용 도메인 공간과 독립 Rootless Docker, AI MCP 자동 배포, 그리고 해킹에도 5분 만에 복구되는 3-2-1 단방향 DR 금고를 제공합니다.
+            </p>
+          </div>
+          <div class="mws-cta-stack">
+            <a class="btn primary mws-launch-btn" href="/cloud/" target="_blank" rel="noopener">MWS 콘솔 시작하기 ↗</a>
+            <span class="mws-cta-note">Google OAuth 2.0 · 원하는 아이디 직접 생성</span>
+          </div>
+        </div>
+
+        <div class="mws-spec-grid">
+          <article class="mws-spec-card">
+            <div class="mws-spec-tag">01 // KERNEL ISOLATION</div>
+            <h3>Rootless Docker &amp; cgroups v2</h3>
+            <p>계정마다 완전히 분리된 리눅스 유저·컨테이너 엔진·포트 대역·독립 PostgreSQL 18 DB를 자동 할당해 상호 간섭을 원천 차단합니다.</p>
+          </article>
+          <article class="mws-spec-card">
+            <div class="mws-spec-tag">02 // AI-NATIVE DEVOPS</div>
+            <h3>Native MCP 원격 자동 배포</h3>
+            <p>표준 JSON-RPC 2.0 MCP 서버를 내장해 Claude · Cursor · Antigravity가 코드를 수정하고 컨테이너를 10초 만에 빌드·배포합니다.</p>
+          </article>
+          <article class="mws-spec-card">
+            <div class="mws-spec-tag">03 // GLOBAL EDGE</div>
+            <h3>Dual-Domain Zero-Exposure Proxy</h3>
+            <p>Cloudflare Edge 리버스 프록시로 mechalight.co.kr · mechalight.net 전 구간 HTTPS · WebSocket P2P 시그널링을 무중단 처리합니다.</p>
+          </article>
+          <article class="mws-spec-card">
+            <div class="mws-spec-tag">04 // CYBER RESILIENCE</div>
+            <h3>3-2-1 Pull-Only Air-Gapped DR</h3>
+            <p>매일 새벽 SHA-256 무결성 검증 스냅샷을 단방향 금고에 자동 보관해, 해킹이나 디스크 파괴 시에도 1줄 명령으로 100% 복구합니다.</p>
+          </article>
+        </div>
+
+        <div class="mws-metrics-strip">
+          <div><b>TLS 1.3</b><small>EDGE SECURITY</small></div>
+          <div><b>GOOGLE SSO</b><small>OAUTH 2.0 + SMTP</small></div>
+          <div><b>MULTI-NODE</b><small>TAILSCALE MESH SCALE</small></div>
+          <div><b>5-MIN DR</b><small>SHA-256 VERIFIED</small></div>
+        </div>
+      </div>
+    </section>
 
     <section id="v2a" class="section v2a v2a-flagship" aria-labelledby="v2aTitle">
       <div class="v2a-head">
