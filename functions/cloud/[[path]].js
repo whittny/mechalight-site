@@ -12,6 +12,7 @@ export async function onRequest(context) {
   const reqHeaders = new Headers(request.headers);
   reqHeaders.delete("host");
   reqHeaders.set("X-Forwarded-Host", url.host);
+  reqHeaders.set("X-Mecha-Host", url.host);
   reqHeaders.set("X-Forwarded-Proto", "https");
 
   const init = {
