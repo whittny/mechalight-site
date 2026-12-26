@@ -306,13 +306,46 @@ window.addEventListener("DOMContentLoaded", function initLang() {
   if (sessionStorage.getItem("ml_funding_unlocked") === "1") {
     unlockPreviewSections();
   }
+  const _KO_CHO = ['r','R','s','e','E','f','a','q','Q','t','T','d','w','W','c','z','x','v','g'];
+  const _KO_JUNG = ['k','o','i','O','j','p','u','P','h','hk','ho','hl','y','n','nj','np','nl','b','m','ml','l'];
+  const _KO_JONG = ['','r','R','rt','s','sw','sg','e','f','fr','fa','fq','ft','fx','fv','fg','a','q','qt','t','T','d','w','c','z','x','v','g'];
+  const _KO_JAMO_C = ['r','R','rt','s','sw','sg','e','E','f','fr','fa','fq','ft','fx','fv','fg','a','q','Q','qt','t','T','d','w','W','c','z','x','v','g'];
+  const hangulToQwerty = (str) => {
+    if (!str || !/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(str)) return str || "";
+    let out = "";
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) {
+        const s = code - 0xAC00;
+        out += _KO_CHO[Math.floor(s / 588)] + _KO_JUNG[Math.floor((s % 588) / 28)] + _KO_JONG[s % 28];
+      } else if (code >= 0x3131 && code <= 0x314E) {
+        out += _KO_JAMO_C[code - 0x3131] || str[i];
+      } else if (code >= 0x314F && code <= 0x3163) {
+        out += _KO_JUNG[code - 0x314F] || str[i];
+      } else {
+        out += str[i];
+      }
+    }
+    return out;
+  };
   document.querySelectorAll("[data-preview-gate-form]").forEach((form) => {
+    const pwInp = form.querySelector("input[type='password']");
+    if (pwInp) {
+      pwInp.setAttribute("autocapitalize", "off");
+      pwInp.setAttribute("autocorrect", "off");
+      pwInp.setAttribute("spellcheck", "false");
+      pwInp.style.imeMode = "disabled";
+      const conv = () => { if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(pwInp.value)) pwInp.value = hangulToQwerty(pwInp.value); };
+      pwInp.addEventListener("compositionend", conv);
+      pwInp.addEventListener("input", (ev) => { if (!ev.isComposing) conv(); });
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = form.querySelector("input[type='password']");
       const errEl = form.parentElement?.querySelector("[data-preview-gate-err]");
       if (errEl) errEl.textContent = "";
-      const raw = (input?.value || "").trim();
+      const raw = hangulToQwerty((input?.value || "")).trim();
+      if (input && input.value !== raw) input.value = raw;
       try {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
         const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
