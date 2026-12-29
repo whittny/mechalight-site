@@ -24,6 +24,13 @@ export async function onRequest(context) {
 
   const reqHeaders = new Headers(request.headers);
   reqHeaders.delete("host");
+  reqHeaders.delete("x-mecha-client-ip");
+  const cfIp = (request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "")
+    .split(",")[0]
+    .trim();
+  if (cfIp) {
+    reqHeaders.set("X-Mecha-Client-IP", cfIp);
+  }
   reqHeaders.set("X-Forwarded-Host", url.host);
   reqHeaders.set("X-Mecha-Host", url.host);
   reqHeaders.set("X-Forwarded-Proto", "https");
