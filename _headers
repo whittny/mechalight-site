@@ -1,0 +1,10 @@
+# Scoped ONLY to /assistant/* so Flutter Web Wasm (Skwasm) multithreading works
+# without affecting existing index.html, /cloud/, /u/, /go/, or /game/ routes.
+/assistant/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assistant/canvaskit/*
+  Cache-Control: public, max-age=31536000, immutable
