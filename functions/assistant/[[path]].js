@@ -13,6 +13,10 @@ export async function onRequest(context) {
     p.startsWith("/assistant/repo/");
 
   if (!isBackendRoute) {
+    // The app is only shown on the main address.
+    if (url.hostname === "mechalight.net" || url.hostname === "www.mechalight.net") {
+      return Response.redirect("https://mechalight.co.kr" + url.pathname + url.search, 302);
+    }
     return context.next();
   }
 
